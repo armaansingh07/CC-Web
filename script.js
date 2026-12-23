@@ -1,92 +1,81 @@
-/**
- * CollegeConnect — landing page JS
- *
- * Kept minimal:
- *   1. Smooth-scroll for the "See how it works" link
- *   2. Hero card settle-in animation on load
- *   3. Respects prefers-reduced-motion
- */
-
-(function () {
+(() => {
   'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progress = document.getElementById('scrollProgress');
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Scroll progress is updated in one animation frame at a time.
+  let ticking = false;
+  const updateProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+    if (progress) progress.style.width = `${Math.min(100, Math.max(0, ratio * 100))}%`;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+  updateProgress();
 
-  // ----------------------------------------------------------------
-  // 1. Smooth-scroll for #how-it-works link
-  // ----------------------------------------------------------------
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
+  // Reveal content as it enters the viewport; fall back to visible content.
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach(item => observer.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add('is-visible'));
+  }
 
-      const target = document.querySelector(targetId);
-      if (!target) return;
-
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+  // Screenshot frames stay intentional when the optional original images are absent.
+  document.querySelectorAll('.screen-frame img').forEach(img => {
+    const showImage = () => img.closest('.screen-frame')?.classList.add('has-image');
+    img.addEventListener('load', showImage, { once: true });
+    if (img.complete && img.naturalWidth > 0) showImage();
+    img.addEventListener('error', () => img.closest('.screen-frame')?.classList.remove('has-image'), { once: true });
   });
 
-  // ----------------------------------------------------------------
-  // 2. Hero card settle-in animation
-  // ----------------------------------------------------------------
-  if (!prefersReducedMotion) {
-    const cards = document.querySelectorAll('.event-card');
-
-    // Wait for everything to paint, then orchestrate the settle
-    window.addEventListener('load', function settleIn() {
-      cards.forEach(function (card, i) {
-        const delay = 150 + i * 120; // stagger start times
-
-        // Final resting rotation based on data-settle
-        const settle = card.getAttribute('data-settle') || '1';
-        let targetRotation;
-
-        switch (settle) {
-          case '1': targetRotation = -5; break;
-          case '2': targetRotation = 4;  break;
-          case '3': targetRotation = -3; break;
-          case '4': targetRotation = 6;  break;
-          default:  targetRotation = 0;
-        }
-
-        // Start scattered — random rotation, higher offset
-        const startRotation = targetRotation + (Math.random() * 14 - 7);
-        const startY = (Math.random() - 0.5) * 40;
-
-        card.style.transition = 'none';
-        card.style.transform = 'rotate(' + startRotation + 'deg) translateY(' + startY + 'px)';
-
-        // Force reflow
-        void card.offsetHeight;
-
-        // Animate to settled position
-        setTimeout(function () {
-          card.style.transition = 'transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)';
-          card.style.transform = 'rotate(' + targetRotation + 'deg) translateY(0px)';
-        }, delay);
-      });
-    });
-  } else {
-    // Reduced motion: just apply final rotations immediately
-    const cards = document.querySelectorAll('.event-card');
-    cards.forEach(function (card) {
-      const settle = card.getAttribute('data-settle') || '1';
-      let targetRotation;
-
-      switch (settle) {
-        case '1': targetRotation = -3; break;
-        case '2': targetRotation = 2;  break;
-        case '3': targetRotation = -1; break;
-        case '4': targetRotation = 3;  break;
-        default:  targetRotation = 0;
-      }
-
-      card.style.transition = 'none';
-      card.style.transform = 'rotate(' + targetRotation + 'deg) translateY(0px)';
+  // Pointer spotlight and restrained 3D tilt on fine-pointer devices only.
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      let frame = 0;
+      const move = event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          card.style.setProperty('--mx', `${x * 100}%`);
+          card.style.setProperty('--my', `${y * 100}%`);
+          card.style.setProperty('--rx', `${(0.5 - y) * 3.2}deg`);
+          card.style.setProperty('--ry', `${(x - 0.5) * 3.2}deg`);
+          card.style.setProperty('--lift', '-3px');
+        });
+      };
+      const reset = () => {
+        cancelAnimationFrame(frame);
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--lift', '0px');
+      };
+      card.addEventListener('pointermove', move);
+      card.addEventListener('pointerleave', reset);
     });
   }
 
+  // Register the lightweight shell cache; APK downloads and remote fonts are never cached.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}), { once: true });
+  }
 })();
-
