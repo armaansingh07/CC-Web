@@ -1,324 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CollegeConnect — Find your next campus moment.</title>
-  <meta name="description" content="CollegeConnect lets Indian college students discover campus events, chat anonymously per-college, and connect across colleges. Download the Android APK." />
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b13">
+  <meta name="description" content="CollegeConnect helps Indian college students discover campus events, connect with their college community and keep up with what's happening.">
+  <meta name="color-scheme" content="dark">
+  <title>CollegeConnect — Your campus, connected.</title>
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
-  <!-- ===== HEADER ===== -->
-  <header class="site-header" role="banner">
-    <div class="header-inner">
-      <a href="#" class="wordmark" aria-label="CollegeConnect home">
-        College<span class="wordmark-accent">Connect</span>
+  <header class="site-header" id="top">
+    <div class="header-shell">
+      <a class="brand" href="#top" aria-label="CollegeConnect home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.5 28 10v12L16 28.5 4 22V10L16 3.5Z"/><path d="m10 16 4 4 8-9"/></svg></span>
+        <span>College<span class="brand-accent">Connect</span></span>
       </a>
-      <a
-        href="https://github.com/swarnasujatha81-tech/CC-Web/releases/download/v1.0/CollegeConnect.apk"
-        class="btn btn--download"
-        download
-      >
-        Download APK
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#experience">Experience</a>
+        <a href="#screenshots">Preview</a>
+        <a href="#install">Get the app</a>
+      </nav>
+      <a class="button button--small button--primary header-cta" href="https://github.com/swarnasujatha81-tech/CC-Web/releases/download/v1.0/CollegeConnect.apk" target="_blank" rel="noopener noreferrer">
+        <span>Get CollegeConnect</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12"/></svg>
       </a>
     </div>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" role="region" aria-label="Hero">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <h1 class="hero-headline">Find your next <span class="text-signal">campus moment.</span></h1>
-        <p class="hero-subhead">
-          Discover events across colleges, chat anonymously with your campus,
-          and never miss a fest, exam alert, or hackathon again.
-        </p>
-        <div class="hero-actions">
-          <a
-            href="https://github.com/swarnasujatha81-tech/CC-Web/releases/download/v1.0/CollegeConnect.apk"
-            class="btn btn--primary"
-            download
-          >
-            Download for Android
+  <main id="main">
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow reveal"><span class="status-dot"></span> THE CAMPUS COMMUNITY APP <span class="eyebrow-line"></span> MADE FOR STUDENTS</div>
+        <h1 id="hero-title" class="hero-title reveal">Your campus.<br><span class="gradient-text">A bigger world.</span></h1>
+        <p class="hero-description reveal">College is more than a timetable. Find the events, people and conversations happening across your campus — all in one place.</p>
+        <div class="hero-actions reveal">
+          <a class="button button--primary button--large" href="https://github.com/swarnasujatha81-tech/CC-Web/releases/download/v1.0/CollegeConnect.apk" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12"/></svg> Download for Android
           </a>
-          <a href="#how-it-works" class="btn btn--ghost">See how it works &darr;</a>
+          <a class="button button--quiet button--large" href="#experience">Explore the experience <span aria-hidden="true">↘</span></a>
         </div>
+        <div class="hero-footnote reveal"><span class="footnote-icon">✳</span> Discover freely. Connect authentically. Stay in the loop.</div>
       </div>
 
-      <!-- Signature event cards pinned on a noticeboard -->
-      <div class="hero-cards" aria-hidden="true">
-        <div class="event-card card-exam" data-settle="1">
-          <div class="card-pin">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f7f7fb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/>
-              <circle cx="12" cy="9" r="2.5" fill="#f7f7fb" stroke="none"/>
-            </svg>
+      <div class="hero-visual reveal" aria-label="Illustration of the CollegeConnect campus feed">
+        <div class="visual-orbit orbit--outer"></div><div class="visual-orbit orbit--inner"></div>
+        <div class="visual-label label-top"><span class="live-dot"></span> CAMPUS, IN MOTION</div>
+        <div class="app-window">
+          <div class="app-window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>collegeconnect / discover</span><span class="window-signal">●</span></div>
+          <div class="app-window-content">
+            <div class="mock-greeting"><div><span class="mock-kicker">YOUR CAMPUS FEED</span><h2>What's happening?</h2></div><div class="avatar-stack"><b>CC</b><i>✦</i></div></div>
+            <div class="mock-search"><span>⌕</span> Find colleges, events, conversations <kbd>⌘ K</kbd></div>
+            <div class="mock-section-heading"><span>Explore events</span><span>VIEW ALL ↗</span></div>
+            <div class="mock-event mock-event--violet"><div class="mock-event-icon">✳</div><div class="mock-event-copy"><span>FEST · THIS WEEK</span><strong>Campus cultural fest</strong><small>Music · Art · Community</small></div><span class="mock-arrow">↗</span></div>
+            <div class="mock-event mock-event--cyan"><div class="mock-event-icon">⌘</div><div class="mock-event-copy"><span>TECH · UPCOMING</span><strong>Build something together</strong><small>Hackathons · Workshops</small></div><span class="mock-arrow">↗</span></div>
+            <div class="mock-bottom-row"><div class="mock-mini-card"><span>✦</span><small>Campus chat</small><b>Join the conversation</b></div><div class="mock-mini-card"><span>◎</span><small>Discover</small><b>Find your people</b></div></div>
           </div>
-          <span class="card-tag tag-teal">EXAM</span>
-          <h3 class="card-title">End-Semester Exams Begin</h3>
-          <span class="card-meta">
-            <time datetime="2025-11-24">24 NOV 2025</time>
-            <span class="card-tz">IST</span>
-          </span>
         </div>
+        <div class="floating-chip chip--one"><span>✦</span> Find your next thing</div>
+        <div class="floating-chip chip--two"><span class="live-dot"></span> Made for campus life</div>
+        <div class="visual-label label-bottom">01 / DISCOVER · CONNECT · EXPERIENCE</div>
+      </div>
+      <a class="scroll-cue" href="#experience" aria-label="Scroll to discover"><span></span> SCROLL TO DISCOVER</a>
+    </section>
 
-        <div class="event-card card-strike" data-settle="2">
-          <div class="card-pin">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f7f7fb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/>
-              <circle cx="12" cy="9" r="2.5" fill="#f7f7fb" stroke="none"/>
-            </svg>
-          </div>
-          <span class="card-tag tag-red">STRIKE</span>
-          <h3 class="card-title">Campus Strike Notice</h3>
-          <span class="card-meta">
-            <time datetime="2025-10-28">28 OCT 2025</time>
-            <span class="card-tz">IST</span>
-          </span>
-        </div>
+    <section class="marquee" aria-label="CollegeConnect features"><div class="marquee-track"><span>DISCOVER CAMPUSES</span><i>✳</i><span>FIND EVENTS</span><i>✳</i><span>MEET YOUR COMMUNITY</span><i>✳</i><span>STAY CONNECTED</span><i>✳</i><span>DISCOVER CAMPUSES</span><i>✳</i><span>FIND EVENTS</span><i>✳</i><span>MEET YOUR COMMUNITY</span><i>✳</i><span>STAY CONNECTED</span><i>✳</i></div></section>
 
-        <div class="event-card card-club" data-settle="3">
-          <div class="card-pin">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f7f7fb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/>
-              <circle cx="12" cy="9" r="2.5" fill="#f7f7fb" stroke="none"/>
-            </svg>
-          </div>
-          <span class="card-tag tag-purple">CLUB</span>
-          <h3 class="card-title">Drama Club Auditions</h3>
-          <span class="card-meta">
-            <time datetime="2025-12-05">05 DEC 2025</time>
-            <span class="card-tz">IST</span>
-          </span>
-        </div>
+    <section class="experience section-wrap section-space" id="experience" aria-labelledby="experience-title">
+      <div class="section-intro reveal"><div class="eyebrow">01 — THE EXPERIENCE</div><h2 id="experience-title">Everything happening<br>around <span class="gradient-text">your college.</span></h2><p>From the big moments to the everyday questions, CollegeConnect brings your campus community closer.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-card--large spotlight-card reveal" data-tilt>
+          <div class="feature-top"><span class="feature-index">01 / DISCOVER</span><span class="feature-symbol symbol-violet">⌘</span></div>
+          <div class="feature-art art-campus"><div class="campus-orb"></div><div class="campus-tile tile-a">CAMPUS A <b>↗</b></div><div class="campus-tile tile-b">CAMPUS B <b>↗</b></div><div class="campus-tile tile-c">CAMPUS C <b>↗</b></div><div class="campus-connect"></div></div>
+          <h3>Discover colleges</h3><p>Explore campuses, pin up to two favourites and find the places students are visiting.</p>
+        </article>
+        <article class="feature-card spotlight-card reveal" data-tilt>
+          <div class="feature-top"><span class="feature-index">02 / WHAT'S ON</span><span class="feature-symbol symbol-cyan">✳</span></div>
+          <div class="feature-art art-calendar"><div class="calendar-head"><span>YOUR CAMPUS CALENDAR</span><b>↗</b></div><div class="calendar-days"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i></div><div class="calendar-dates"><i>12</i><i>13</i><i class="date-active">14</i><i>15</i><i>16</i><i>17</i><i>18</i></div><div class="calendar-event"><span></span> Workshop · 4:00 PM</div></div>
+          <h3>Never miss an event</h3><p>Browse 15+ event types — fests, exams, hackathons, placements and workshops.</p>
+        </article>
+        <article class="feature-card spotlight-card reveal" data-tilt>
+          <div class="feature-top"><span class="feature-index">03 / COMMUNITY</span><span class="feature-symbol symbol-orange">↗</span></div>
+          <div class="feature-art art-chat"><div class="chat-bubble bubble-left">Anyone got the lab notes? <small>just now</small></div><div class="chat-bubble bubble-right">Sharing them here ✨ <small>moments ago</small></div><div class="chat-compose">Message your campus… <span>↑</span></div></div>
+          <h3>Anonymous campus chat</h3><p>Ask questions, report lost items and get help. Messages auto-clear after 48 hours. No login required.</p>
+        </article>
+        <article class="feature-card spotlight-card reveal" data-tilt>
+          <div class="feature-top"><span class="feature-index">04 / REACT</span><span class="feature-symbol symbol-pink">♡</span></div>
+          <div class="feature-art art-reactions"><div class="reaction-card"><span>Campus cultural fest</span><div><b>♡ 128</b><b>↗ 24</b><b>★ 4.8</b></div></div><div class="reaction-float">That lineup looks amazing! <span>♥</span></div></div>
+          <h3>Share what you think</h3><p>Rate, comment on and like events. See what your campus actually thinks — no fake engagement.</p>
+        </article>
+        <article class="feature-card feature-card--wide spotlight-card reveal" data-tilt>
+          <div class="feature-top"><span class="feature-index">05 / STUDENT-LED</span><span class="feature-symbol symbol-green">✦</span></div>
+          <div class="admin-art"><div class="admin-line"><span class="admin-avatar">A</span><div><b>Campus admin</b><small>Event management</small></div><span class="admin-pill">MANAGE EVENTS</span></div><div class="admin-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="wide-copy"><h3>Built for students,<br>run by students.</h3><p>College admins can post and manage their own events. Browse without gatekeeping or a mandatory login.</p></div>
+        </article>
+      </div>
+    </section>
 
-        <div class="event-card card-hack" data-settle="4">
-          <div class="card-pin">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f7f7fb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/>
-              <circle cx="12" cy="9" r="2.5" fill="#f7f7fb" stroke="none"/>
-            </svg>
-          </div>
-          <span class="card-tag tag-marigold">HACKATHON</span>
-          <h3 class="card-title">24hr Hackathon</h3>
-          <span class="card-meta">
-            <time datetime="2025-11-12">12–13 NOV 2025</time>
-            <span class="card-tz">IST</span>
-          </span>
+    <section class="preview section-space" id="screenshots" aria-labelledby="preview-title">
+      <div class="section-wrap"><div class="section-intro section-intro--center reveal"><div class="eyebrow">02 — TAKE A CLOSER LOOK</div><h2 id="preview-title">A little more <span class="gradient-text">campus.</span></h2><p>A quick look at the CollegeConnect experience.</p></div>
+        <div class="screenshots-grid">
+          <figure class="screen-card reveal"><div class="screen-frame"><div class="screen-placeholder"><span class="placeholder-icon">⌂</span><b>Home & discover</b><small>Add assets/screenshots/home.jpg</small></div><img src="assets/screenshots/home.jpg" alt="CollegeConnect home screen showing college discovery" loading="lazy"></div><figcaption><span>01</span> HOME / DISCOVER</figcaption></figure>
+          <figure class="screen-card reveal"><div class="screen-frame"><div class="screen-placeholder"><span class="placeholder-icon">▦</span><b>College feed</b><small>Add assets/screenshots/college.jpg</small></div><img src="assets/screenshots/college.jpg" alt="College detail page showing campus events" loading="lazy"></div><figcaption><span>02</span> COLLEGE / EVENT FEED</figcaption></figure>
+          <figure class="screen-card reveal"><div class="screen-frame"><div class="screen-placeholder"><span class="placeholder-icon">◌</span><b>Campus chat</b><small>Add assets/screenshots/chat.jpg</small></div><img src="assets/screenshots/chat.jpg" alt="Anonymous CollegeConnect campus chat" loading="lazy"></div><figcaption><span>03</span> COMMUNITY / CHAT</figcaption></figure>
+          <figure class="screen-card reveal"><div class="screen-frame"><div class="screen-placeholder"><span class="placeholder-icon">✳</span><b>Events</b><small>Add assets/screenshots/events.jpg</small></div><img src="assets/screenshots/events.jpg" alt="CollegeConnect events feed" loading="lazy"></div><figcaption><span>04</span> EVENTS / EXPLORE</figcaption></figure>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== FEATURES ===== -->
-  <section class="features" id="how-it-works" role="region" aria-label="What CollegeConnect does">
-    <div class="section-header">
-      <h2 class="section-title">What it does</h2>
-      <p class="section-desc">Built for what college actually looks like.</p>
-    </div>
-    <div class="feature-grid">
-      <article class="feature-card">
-        <div class="feature-icon feature-icon--signal">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-            <line x1="8" y1="21" x2="16" y2="21"/>
-            <line x1="12" y1="17" x2="12" y2="21"/>
-          </svg>
-        </div>
-        <h3 class="feature-title">Discover colleges</h3>
-        <p class="feature-text">
-          Browse campuses, pin up to 2 favourites, and the most-visited surfaces first.
-        </p>
-      </article>
+    <section class="download-section section-space" id="install" aria-labelledby="install-title"><div class="download-glow"></div><div class="download-panel section-wrap reveal"><div class="download-copy"><div class="eyebrow"><span class="status-dot"></span> READY WHEN YOU ARE</div><h2 id="install-title">Make campus<br><span class="gradient-text">feel closer.</span></h2><p>Get CollegeConnect on Android and stay in the know — wherever campus takes you.</p><a class="button button--primary button--large" href="https://github.com/swarnasujatha81-tech/CC-Web/releases/download/v1.0/CollegeConnect.apk" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4-4-4M4 16h12"/></svg> Download the Android APK</a><span class="download-note">Android app · APK download</span></div><div class="install-guide"><div class="guide-heading"><span>QUICK INSTALL</span><span>ANDROID</span></div><ol><li><b>01</b><div><strong>Download the APK</strong><small>Use the download button to get the app file.</small></div></li><li><b>02</b><div><strong>Open your download</strong><small>Find <code>CollegeConnect.apk</code> in Downloads.</small></div></li><li><b>03</b><div><strong>Allow this installation</strong><small>If prompted, allow your browser or file manager to install apps.</small></div></li><li><b>04</b><div><strong>Install &amp; connect</strong><small>Finish installation, open the app and explore.</small></div></li></ol><p class="guide-footnote">Android may show a security prompt for apps installed outside Google Play. Only install APKs from a source you trust.</p></div></div></section>
+  </main>
 
-      <article class="feature-card">
-        <div class="feature-icon feature-icon--teal">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-            <line x1="16" y1="2" x2="16" y2="6"/>
-            <line x1="8" y1="2" x2="8" y2="6"/>
-            <line x1="3" y1="10" x2="21" y2="10"/>
-          </svg>
-        </div>
-        <h3 class="feature-title">Never miss an event</h3>
-        <p class="feature-text">
-          15+ event types — exams, fests, hackathons, placements, workshops — each colour-coded, sorted into <em>Happening now</em> and <em>Upcoming</em>.
-        </p>
-      </article>
+  <footer class="site-footer"><div class="footer-inner section-wrap"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.5 28 10v12L16 28.5 4 22V10L16 3.5Z"/><path d="m10 16 4 4 8-9"/></svg></span><span>College<span class="brand-accent">Connect</span></span></a><p>Find your next campus moment.</p><div class="footer-bottom"><span>Made by a student, for students.</span><a href="https://github.com/swarnasujatha81-tech/CC-Web" target="_blank" rel="noopener noreferrer">Explore the project on GitHub ↗</a><span>© <span id="year"></span> CollegeConnect</span></div></div></footer>
 
-      <article class="feature-card">
-        <div class="feature-icon feature-icon--marigold">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-        </div>
-        <h3 class="feature-title">Anonymous campus chat</h3>
-        <p class="feature-text">
-          Ask questions, report lost items, get help from your campus. Messages auto-clear after 48&nbsp;hours. No login&nbsp;required.
-        </p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon feature-icon--red">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
-          </svg>
-        </div>
-        <h3 class="feature-title">Rate, comment, like</h3>
-        <p class="feature-text">
-          React to events and see what your campus actually thinks — no fake engagement.
-        </p>
-      </article>
-
-      <article class="feature-card feature-card--wide">
-        <div class="feature-icon feature-icon--signal">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-          </svg>
-        </div>
-        <h3 class="feature-title">Built for students, run by students</h3>
-        <p class="feature-text">
-          College admins can post and manage their own events. No gatekeeping, no login needed just to browse.
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== SCREENSHOTS ===== -->
-  <section class="screenshots" id="screenshots" role="region" aria-label="App screenshots">
-    <div class="section-header">
-      <h2 class="section-title">See it in action</h2>
-      <p class="section-desc">The app, straight from campus.</p>
-    </div>
-
-    <div class="screenshot-strip">
-      <!-- Home screen -->
-      <figure class="phone-frame">
-        <div class="phone-bezel">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <img
-              src="assets/screenshots/home.jpg"
-              alt="CollegeConnect home screen — discover and pin colleges"
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <figcaption class="phone-caption">HOME — DISCOVER COLLEGES</figcaption>
-      </figure>
-
-      <!-- College detail -->
-      <figure class="phone-frame">
-        <div class="phone-bezel">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <img
-              src="assets/screenshots/college.jpg"
-              alt="College detail page showing events for a campus"
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <figcaption class="phone-caption">COLLEGE — EVENT FEED</figcaption>
-      </figure>
-
-      <!-- Chat -->
-      <figure class="phone-frame">
-        <div class="phone-bezel">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <img
-              src="assets/screenshots/chat.jpg"
-              alt="Anonymous campus chat screen"
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <figcaption class="phone-caption">CAMPUS CHAT — ANONYMOUS</figcaption>
-      </figure>
-
-      <!-- Events -->
-      <figure class="phone-frame">
-        <div class="phone-bezel">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <img
-              src="assets/screenshots/events.jpg"
-              alt="Events feed with colour-coded event types"
-              loading="lazy"
-            />
-          </div>
-        </div>
-        <figcaption class="phone-caption">EVENTS — COLOUR-CODED</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===== HOW TO INSTALL ===== -->
-  <section class="install" id="install" role="region" aria-label="How to install CollegeConnect">
-    <div class="section-header">
-      <h2 class="section-title">How to install</h2>
-      <p class="section-desc">No Play Store — just a quick sideload. Here&rsquo;s how.</p>
-    </div>
-
-    <ol class="install-steps">
-      <li class="install-step">
-        <span class="step-number" aria-hidden="true">1</span>
-        <div class="step-content">
-          <h3>Download the APK</h3>
-          <p>Tap the <strong>Download for Android</strong> button above. The file is about 60&nbsp;MB.</p>
-        </div>
-      </li>
-      <li class="install-step">
-        <span class="step-number" aria-hidden="true">2</span>
-        <div class="step-content">
-          <h3>Open the file</h3>
-          <p>Pull down your notifications or open your <strong>Downloads</strong> folder and tap <code>app-release.apk</code>.</p>
-        </div>
-      </li>
-      <li class="install-step">
-        <span class="step-number" aria-hidden="true">3</span>
-        <div class="step-content">
-          <h3>Allow installs from this source</h3>
-          <p>Android will show a prompt asking you to allow installs from this source. Tap <strong>Settings</strong>, toggle <strong>Allow from this source</strong>, then go back.</p>
-          <p class="install-note">This is normal for any app installed outside the Play Store — nothing is wrong.</p>
-        </div>
-      </li>
-      <li class="install-step">
-        <span class="step-number" aria-hidden="true">4</span>
-        <div class="step-content">
-          <h3>Install &amp; open</h3>
-          <p>Tap <strong>Install</strong>, wait a few seconds, then tap <strong>Open</strong>. You&rsquo;re in.</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="footer-inner">
-      <p class="footer-wordmark">College<span class="wordmark-accent">Connect</span></p>
-      <p class="footer-tagline">Find your next campus moment.</p>
-      <p class="footer-credit">
-        Made by a student, for students.
-        <a href="https://github.com/swarnasujatha81-tech/CC-Web" target="_blank" rel="noopener noreferrer">View on GitHub</a>.
-      </p>
-    </div>
-  </footer>
-
-  <!-- JavaScript -->
-  <script src="js/script.js"></script>
+  <nav class="mobile-dock" aria-label="Mobile navigation"><a href="#experience"><span>✳</span>Explore</a><a href="#screenshots"><span>▣</span>Preview</a><a href="#install"><span>↓</span>Get app</a></nav>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
